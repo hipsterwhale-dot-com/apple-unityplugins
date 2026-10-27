@@ -391,10 +391,10 @@ MonoBehaviour:
   touchpadUI: {fileID: 1845824222}
   touchpadIndicator: {fileID: 1845824225}
   touchpadButtonImage: {fileID: 579564317}
-  _AHAP0: {fileID: 9027929339269108002, guid: a17ecfe1c6df54cdab44432210fc8b83, type: 3}
-  _AHAP1: {fileID: 9027929339269108002, guid: 5b0ea53b828444fc78ed76bcc9eb137d, type: 3}
-  _AHAP2: {fileID: 9027929339269108002, guid: 70d473c8627044cb0888ed37972589f7, type: 3}
-  _AHAP3: {fileID: 9027929339269108002, guid: f6d3a5dbdfac34bce837803d7dc512e8, type: 3}
+  ahap0: {fileID: 9027929339269108002, guid: a17ecfe1c6df54cdab44432210fc8b83, type: 3}
+  ahap1: {fileID: 9027929339269108002, guid: 5b0ea53b828444fc78ed76bcc9eb137d, type: 3}
+  ahap2: {fileID: 9027929339269108002, guid: 70d473c8627044cb0888ed37972589f7, type: 3}
+  ahap3: {fileID: 9027929339269108002, guid: f6d3a5dbdfac34bce837803d7dc512e8, type: 3}
 --- !u!1 &156486594
 GameObject:
   m_ObjectHideFlags: 0

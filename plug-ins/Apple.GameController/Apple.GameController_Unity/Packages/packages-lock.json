@@ -6,6 +6,14 @@
       "source": "local",
       "dependencies": {}
     },
+    "com.apple.unityplugin.corehaptics": {
+      "version": "file:../../../Apple.CoreHaptics/Apple.CoreHaptics_Unity/Assets/Apple.CoreHaptics",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.apple.unityplugin.core": "3.3.0"
+      }
+    },
     "com.unity.ext.nunit": {
       "version": "2.1.0",
       "depth": 1,

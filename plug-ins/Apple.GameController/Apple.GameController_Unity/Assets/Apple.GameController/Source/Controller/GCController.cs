@@ -3,9 +3,6 @@ using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 using AOT;
-#if APPLECOREHAPTICS
-using Apple.CoreHaptics;
-#endif
 
 namespace Apple.GameController.Controller
 {
@@ -256,12 +253,12 @@ namespace Apple.GameController.Controller
             GCControllerService.SetControllerLightColor(Handle, red, green, blue);
         }
 
-#if APPLECOREHAPTICS
-        public CHHapticEngine CreateHapticsEngine()
+#if APPLE_CORE_HAPTICS
+        public CoreHaptics.CHHapticEngine CreateHapticsEngine()
         {
             return GCControllerService.CreateHapticsEngine(Handle);
         }
-#endif
+#endif // APPLE_CORE_HAPTICS
 
         public void SetSensorsActive(bool flag)
         {

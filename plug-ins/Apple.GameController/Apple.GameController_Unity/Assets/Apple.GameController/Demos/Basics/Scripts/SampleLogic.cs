@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using Apple.GameController;
-using Apple.GameController.Controller;
 using Apple.CoreHaptics;
+using Apple.GameController.Controller;
 
 public class SampleLogic : MonoBehaviour
 {
@@ -55,26 +52,25 @@ public class SampleLogic : MonoBehaviour
     public GameObject touchpadUI;
     public UITouchpadIndicator touchpadIndicator;
     public UIButtonImage touchpadButtonImage;
+    
+    // Haptics
+    public TextAsset ahap0;
+    public TextAsset ahap1;
+    public TextAsset ahap2;
+    public TextAsset ahap3;
 
     // Current controller instance
     GCController _controller;
     GCControllerType _controllerType;
 
-    [Space()]
+    System.Random _rand;
 
-    public CHHapticEngine _hapticEngine;
-
-    [SerializeField] private TextAsset _AHAP0;
-    [SerializeField] private TextAsset _AHAP1;
-    [SerializeField] private TextAsset _AHAP2;
-    [SerializeField] private TextAsset _AHAP3;
+    private CHHapticEngine _hapticEngine;
 
     private CHHapticPatternPlayer _hapticPlayer0;
     private CHHapticPatternPlayer _hapticPlayer1;
     private CHHapticPatternPlayer _hapticPlayer2;
     private CHHapticPatternPlayer _hapticPlayer3;
-
-    System.Random _rand;
 
     // Start is called before the first frame update
     void Start()
@@ -170,17 +166,15 @@ public class SampleLogic : MonoBehaviour
                 _hapticEngine = _controller.CreateHapticsEngine();
                 _hapticEngine.Start();
 
-                _hapticPlayer0 = _hapticEngine.MakePlayer(new CHHapticPattern(_AHAP0));
-                _hapticPlayer1 = _hapticEngine.MakePlayer(new CHHapticPattern(_AHAP1));
-                _hapticPlayer2 = _hapticEngine.MakePlayer(new CHHapticPattern(_AHAP2));
-                _hapticPlayer3 = _hapticEngine.MakePlayer(new CHHapticPattern(_AHAP3));
+                _hapticPlayer0 = _hapticEngine.MakePlayer(new CHHapticPattern(ahap0));
+                _hapticPlayer1 = _hapticEngine.MakePlayer(new CHHapticPattern(ahap1));
+                _hapticPlayer2 = _hapticEngine.MakePlayer(new CHHapticPattern(ahap2));
+                _hapticPlayer3 = _hapticEngine.MakePlayer(new CHHapticPattern(ahap3));
             }
             catch (Exception ex)
             {
                 Debug.LogException(ex);
             }
-
-
         }
     }
 
