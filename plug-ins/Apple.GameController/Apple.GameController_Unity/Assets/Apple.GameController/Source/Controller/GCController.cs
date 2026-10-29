@@ -29,6 +29,7 @@ namespace Apple.GameController.Controller
 
         internal void NotifyConnectedStateChanged(ConnectionStateChangeEventArgs args)
         {
+            IsConnected = args.IsConnected;
             ConnectedStateChanged?.Invoke(this, args);
         }
 
