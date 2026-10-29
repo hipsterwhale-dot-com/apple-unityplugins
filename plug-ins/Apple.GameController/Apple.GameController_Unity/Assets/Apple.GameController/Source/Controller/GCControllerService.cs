@@ -39,7 +39,7 @@ namespace Apple.GameController.Controller
 
                 // Update the handle with latest info...
                 _controllers[handle.UniqueId].Handle = handle;
-                _controllers[handle.UniqueId].NotifiyConnectedStateChanged(new ConnectionStateChangeEventArgs(true));
+                _controllers[handle.UniqueId].NotifyConnectedStateChanged(new ConnectionStateChangeEventArgs(true));
 
                 // Notify connected...
                 ControllerConnected?.Invoke(null, new ControllerConnectedEventArgs(_controllers[handle.UniqueId]));
@@ -57,7 +57,7 @@ namespace Apple.GameController.Controller
             if (_controllers.ContainsKey(handle.UniqueId))
             {
                 _controllers[handle.UniqueId].Handle = handle;
-                _controllers[handle.UniqueId].NotifiyConnectedStateChanged(new ConnectionStateChangeEventArgs(false));
+                _controllers[handle.UniqueId].NotifyConnectedStateChanged(new ConnectionStateChangeEventArgs(false));
 
                 // Notify disconnected...
                 ControllerDisconnected?.Invoke(null, new ControllerConnectedEventArgs(_controllers[handle.UniqueId]));
