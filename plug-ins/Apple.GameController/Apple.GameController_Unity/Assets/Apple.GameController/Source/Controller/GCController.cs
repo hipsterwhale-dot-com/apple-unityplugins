@@ -240,9 +240,8 @@ namespace Apple.GameController.Controller
             foreach (var kv in _buttonPressStates)
             {
                 _previousButtonPressStates.Add(kv.Key, kv.Value);
-                _buttonPressStates[kv.Key] = false;
-
             }
+            _buttonPressStates.Clear();
 
             InputState = IsConnected ? GCControllerService.PollController(Handle) : GCControllerInputState.None;
             Polled?.Invoke(this, EventArgs.Empty);
