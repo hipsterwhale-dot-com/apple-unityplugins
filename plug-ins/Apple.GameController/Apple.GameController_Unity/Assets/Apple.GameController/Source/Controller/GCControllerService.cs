@@ -181,7 +181,7 @@ namespace Apple.GameController.Controller
         public static void SetControllerLightColor(GCControllerHandle controllerHandle, float red, float green, float blue)
         {
             GameControllerWrapper_SetControllerLightColor(controllerHandle.UniqueId, red, green, blue);
-            Debug.Log($"Setting controller {controllerHandle.UniqueId} to [{red}, {green}, {blue}]");
+            // Debug.Log($"Setting controller {controllerHandle.UniqueId} to [{red}, {green}, {blue}]");
         }
         #endregion
 
