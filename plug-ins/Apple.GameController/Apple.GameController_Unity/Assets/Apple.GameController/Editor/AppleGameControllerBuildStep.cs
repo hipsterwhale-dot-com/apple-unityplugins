@@ -1,6 +1,5 @@
 ﻿using Apple.Core;
 using System;
-using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -12,45 +11,63 @@ namespace Apple.GameController.Editor
 {
     public class AppleGameControllerBuildStep : AppleBuildStep
     {
-        public bool GCSupportsControllerUserInteraction => true;
-        public bool SupportsMicroGamePad => true;
-        public bool SupportsExtendedGamePad => true;
+        public bool ConfigurePlist = true;
+
+        public bool GCSupportsControllerUserInteraction = true;
+        public GameControllers SupportedGameControllers = GameControllers.ExtendedGamepad;
+
+        [Flags]
+        public enum GameControllers
+        {
+            /// <summary> The extended set of gamepad controls. See GCExtendedGamepad. </summary>
+            ExtendedGamepad = 1 << 0,
+
+            /// <summary> The set of spatial gamepad controls. </summary>
+            SpatialGamepad = 1 << 1,
+
+            /// <summary> The 1st Generation Siri Remote. See GCMicroGamepad. </summary>
+            MicroGamepad = 1 << 2,
+
+            /// <summary>
+            /// The 2nd Generation Siri Remote. A directional pad without motion or rotation. See GCDirectionalGamepad.
+            /// Available in iOS 14.3+, macOS 11.1+, Mac Catalyst 14.3+, and tvOS 14.3+.
+            /// </summary>
+            DirectionalGamepad = 1 << 3,
+        }
 
         public override string DisplayName => "Apple.GameController";
         public override BuildTarget[] SupportedTargets => new BuildTarget[] {BuildTarget.iOS, BuildTarget.tvOS, BuildTarget.StandaloneOSX, BuildTarget.VisionOS};
+
 #if (UNITY_EDITOR_OSX && (UNITY_IOS || UNITY_TVOS || UNITY_STANDALONE_OSX || UNITY_VISIONOS))
         public override void OnProcessInfoPlist(AppleBuildProfile _, BuildTarget buildTarget, string pathToBuiltTarget, PlistDocument infoPlist)
         {
+            if (!ConfigurePlist)
+                return;
+
             // Notify that we support controllers
             infoPlist.root.SetBoolean("GCSupportsControllerUserInteraction", GCSupportsControllerUserInteraction);
 
-            if (!GCSupportsControllerUserInteraction)
-                return;
+            const string Key = "GCSupportedGameControllers";
+            const string ProfileName = "ProfileName";
 
-            // Support device profiles
-            PlistElementArray supportedControllers = null;
+            var supportedGameControllersList = new PlistElementArray();
+            infoPlist.root.values[Key] = supportedGameControllersList;
 
-            if (buildTarget == BuildTarget.iOS || buildTarget == BuildTarget.StandaloneOSX || buildTarget == BuildTarget.VisionOS)
+            if ((SupportedGameControllers & GameControllers.ExtendedGamepad) != 0)
             {
-                supportedControllers = infoPlist.root.CreateArray("GCSupportedGameControllers");
+                supportedGameControllersList.AddDict().SetString(ProfileName, nameof(GameControllers.ExtendedGamepad));
             }
-            else if (buildTarget == BuildTarget.tvOS)
+            if ((SupportedGameControllers & GameControllers.SpatialGamepad) != 0)
             {
-                supportedControllers = infoPlist.root["GCSupportedGameControllers"].AsArray();
+                supportedGameControllersList.AddDict().SetString(ProfileName, nameof(GameControllers.SpatialGamepad));
             }
-
-            if (SupportsMicroGamePad)
+            if ((SupportedGameControllers & GameControllers.MicroGamepad) != 0)
             {
-                var newController = new PlistElementDict();
-                newController.SetString("ProfileName", "MicroGamepad");
-                supportedControllers.values.Add(newController);
+                supportedGameControllersList.AddDict().SetString(ProfileName, nameof(GameControllers.MicroGamepad));
             }
-
-            if (SupportsExtendedGamePad)
+            if ((SupportedGameControllers & GameControllers.DirectionalGamepad) != 0)
             {
-                var newController = new PlistElementDict();
-                newController.SetString("ProfileName", "ExtendedGamepad");
-                supportedControllers.values.Add(newController);
+                supportedGameControllersList.AddDict().SetString(ProfileName, nameof(GameControllers.DirectionalGamepad));
             }
         }
 
