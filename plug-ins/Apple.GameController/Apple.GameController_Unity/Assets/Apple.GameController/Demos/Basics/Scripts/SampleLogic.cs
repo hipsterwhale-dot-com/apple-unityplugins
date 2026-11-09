@@ -112,9 +112,9 @@ public class SampleLogic : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        // stop listening or Unity Editor crashes
         GCControllerService.ControllerConnected -= _onControllerConnected;
         GCControllerService.ControllerDisconnected -= _onControllerDisconnected;
+        GCControllerService.Shutdown();
         _controller = null;
     }
 

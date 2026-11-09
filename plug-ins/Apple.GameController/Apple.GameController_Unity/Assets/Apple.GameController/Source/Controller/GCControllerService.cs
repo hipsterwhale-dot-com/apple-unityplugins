@@ -24,6 +24,11 @@ namespace Apple.GameController.Controller
             SetConnectionHandlers(OnControllerConnected, OnControllerDisconnected);
         }
 
+        public static void Shutdown()
+        {
+            SetConnectionHandlers(null, null);
+        }
+
         [MonoPInvokeCallback(typeof(ControllerConnectionStateChangedCallback))]
         private static void OnControllerConnected(GCControllerHandle handle)
         {
