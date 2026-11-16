@@ -12,14 +12,14 @@ namespace Apple.CoreHaptics
 		/// <summary>
 		/// The delegate signature that a developer should use for subscribing
 		/// to the Reset Event.
-		/// See <see cref="http://developer.apple.com/documentation/corehaptics/chhapticengine/3043661-resethandler"/>
+		/// See <see href="http://developer.apple.com/documentation/corehaptics/chhapticengine/3043661-resethandler"/>
 		/// </summary>
 		public delegate void EngineResetHandler();
 
 		/// <summary>
 		/// The delegate signature that a developer should use for subscribing
 		/// to the EngineStoppedHandler Event.
-		/// <see cref="http://developer.apple.com/documentation/corehaptics/chhapticengine/3043665-stoppedhandler"/>
+		/// <see href="http://developer.apple.com/documentation/corehaptics/chhapticengine/3043665-stoppedhandler"/>
 		/// </summary>
 		/// <remarks>
 		/// The stopped handler is only called when the engine is stopped for a
