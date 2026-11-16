@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "Apple.CoreHaptics",
         "Apple.Core",
-        "Apple.Core.Tests"
+        "Apple.Core.Tests",
+        "Apple.GameController"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -6,6 +6,14 @@
       "source": "local",
       "dependencies": {}
     },
+    "com.apple.unityplugin.gamecontroller": {
+      "version": "file:../../../Apple.GameController/Apple.GameController_Unity/Assets/Apple.GameController",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.apple.unityplugin.core": "3.3.0"
+      }
+    },
     "com.unity.ext.nunit": {
       "version": "2.1.0",
       "depth": 1,

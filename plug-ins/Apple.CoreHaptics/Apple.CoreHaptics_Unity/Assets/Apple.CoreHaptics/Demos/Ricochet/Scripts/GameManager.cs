@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour
 	// Make the ball more responsive to changes in gravity
 	private const float _scalingFactor = 5.0f;
 
-	public CHHapticEngine HapticEngine;
+	public CHHapticEngine HapticEngine { get; private set; }
 
 	private bool _hasTexture = false;
 	private bool HasTexture

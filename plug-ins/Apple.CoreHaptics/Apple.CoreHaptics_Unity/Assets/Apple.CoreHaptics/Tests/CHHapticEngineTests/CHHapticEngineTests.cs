@@ -30,8 +30,8 @@ namespace Apple.CoreHaptics.Tests
 		[TearDown]
 		public void Teardown()
 		{
-			_eng.DestroyAllPlayers();
-			_eng.Destroy();
+			_eng?.DestroyAllPlayers();
+			_eng?.Destroy();
 		}
 
 		[UnityTest]
