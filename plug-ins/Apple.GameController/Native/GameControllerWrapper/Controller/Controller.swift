@@ -491,11 +491,6 @@ class GCWNotificationHandler : NSObject  {
         if uuid != nil {
             _controllerMapping.removeValue(forKey: uuid!);
             _onDisconnectedcallback?(controller.toGCWController(uid: uuid!));
-            
-            // Remove any haptic engines for controller...
-            if #available(iOS 14, tvOS 14.0, macOS 10.16, *) {
-                shutdownExistingHapticsEngineForController(controller: controller);
-            }
         }
     }
 }

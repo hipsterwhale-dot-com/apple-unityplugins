@@ -254,9 +254,9 @@ namespace Apple.GameController.Controller
         }
 
 #if APPLE_CORE_HAPTICS
-        public CoreHaptics.CHHapticEngine CreateHapticsEngine()
+        public CoreHaptics.CHHapticEngine CreateHapticsEngine(GCHapticsLocality locality = GCHapticsLocality.Default)
         {
-            return GCControllerService.CreateHapticsEngine(Handle);
+            return GCControllerService.CreateHapticsEngine(Handle, locality);
         }
 #endif // APPLE_CORE_HAPTICS
 

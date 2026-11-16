@@ -22,6 +22,9 @@ namespace Apple.GameController.Controller
         [MarshalAs(UnmanagedType.I1)]
         public bool HasBattery;
 
+        [MarshalAs(UnmanagedType.U1)]
+        public byte SupportedHapticsLocalityFlags;
+
         public GCControllerType GetControllerType()
         {
             if (ProductCategory == _xboxControllerType)
@@ -37,6 +40,11 @@ namespace Apple.GameController.Controller
                 return GCControllerType.SiriRemote;
 
             return GCControllerType.Unknown;
+        }
+
+        public bool SupportsHapticsLocality(GCHapticsLocality locality)
+        {
+            return HasHaptics && (SupportedHapticsLocalityFlags & (1 << (int)locality)) != 0;
         }
     }
 }

@@ -8,6 +8,8 @@
 #ifndef Controller_BridgingHeader_h
 #define Controller_BridgingHeader_h
 
+#include <stdint.h>
+
 typedef enum {
     ButtonHome = 0,
     ButtonMenu = 1,
@@ -94,12 +96,26 @@ typedef struct {
     bool hasHaptics;
     bool hasLight;
     bool hasBattery;
+    uint8_t supportedHapticsLocalityFlags;
 } GCWController;
 
 typedef struct {
     GCWController * controllers;
     int controllerCount;
 } GCWGetConnectedControllersResponse;
+
+typedef enum {
+    Default = 0,
+    All = 1,
+    // Handles
+    Handles = 2,
+    LeftHandle = 3,
+    RightHandle = 4,
+    // Triggers
+    Triggers = 5,
+    LeftTrigger = 6,
+    RightTrigger = 7,
+} GCWHapticsLocality;
 
 typedef struct {
     int width;

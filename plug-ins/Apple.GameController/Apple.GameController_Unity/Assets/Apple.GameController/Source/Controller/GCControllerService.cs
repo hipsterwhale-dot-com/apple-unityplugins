@@ -193,11 +193,11 @@ namespace Apple.GameController.Controller
         #region Controller Haptics
 #if APPLE_CORE_HAPTICS
         [DllImport(InteropUtility.DLLName)]
-        private static extern IntPtr GameControllerWrapper_CreateHapticsEngine(string uniqueId, ErrorCallback onError);
+        private static extern IntPtr GameControllerWrapper_CreateHapticsEngine(string uniqueId, GCHapticsLocality locality);
 
-        public static CoreHaptics.CHHapticEngine CreateHapticsEngine(GCControllerHandle controllerHandle)
+        public static CoreHaptics.CHHapticEngine CreateHapticsEngine(GCControllerHandle controllerHandle, GCHapticsLocality locality)
         {
-            var enginePtr = GameControllerWrapper_CreateHapticsEngine(controllerHandle.UniqueId, (error) => throw new GCException(error));
+            var enginePtr = GameControllerWrapper_CreateHapticsEngine(controllerHandle.UniqueId, locality);
             //Debug.Log($"Haptic engine for controller {controllerHandle.UniqueId} created");
             return new CoreHaptics.CHHapticEngine(enginePtr);
         }

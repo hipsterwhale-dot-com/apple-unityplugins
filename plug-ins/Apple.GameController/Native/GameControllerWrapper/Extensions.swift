@@ -7,6 +7,7 @@
 
 import Foundation
 import GameController
+import CoreHaptics
 
 public extension String {
     /**
@@ -126,7 +127,8 @@ extension GCController {
                 isAttachedToDevice: self.isAttachedToDevice,
                 hasHaptics: self.haptics != nil,
                 hasLight: self.light != nil,
-                hasBattery: self.battery != nil
+                hasBattery: self.battery != nil,
+                supportedHapticsLocalityFlags: getHapticsLocalityFlags()
             );
         } else {
             return GCWController(
@@ -136,9 +138,49 @@ extension GCController {
                 isAttachedToDevice: self.isAttachedToDevice,
                 hasHaptics: false,
                 hasLight: false,
-                hasBattery: false
+                hasBattery: false,
+                supportedHapticsLocalityFlags: 0
             );
         }
+    }
+    
+    func getHapticsLocalityFlags() -> UInt8 {
+        var bitmask : UInt8 = 0;
+        if #available(macOS 10.16, tvOS 14, iOS 14, *) {
+            if self.haptics != nil {
+                for locality in self.haptics!.supportedLocalities {
+                    switch locality {
+                    case GCHapticsLocality.default:
+                        bitmask |= 1 << 0;
+                        break;
+                    case GCHapticsLocality.all:
+                        bitmask |= 1 << 1;
+                        break;
+                    case GCHapticsLocality.handles:
+                        bitmask |= 1 << 2;
+                        break;
+                    case GCHapticsLocality.leftHandle:
+                        bitmask |= 1 << 3;
+                        break;
+                    case GCHapticsLocality.rightHandle:
+                        bitmask |= 1 << 4;
+                        break;
+                    case GCHapticsLocality.triggers:
+                        bitmask |= 1 << 5;
+                        break;
+                    case GCHapticsLocality.leftTrigger:
+                        bitmask |= 1 << 6;
+                        break;
+                    case GCHapticsLocality.rightTrigger:
+                        bitmask |= 1 << 7;
+                        break;
+                    default:
+                        break;
+                    }
+                }
+            }
+        }
+        return bitmask;
     }
 }
 

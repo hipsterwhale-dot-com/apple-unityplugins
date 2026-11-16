@@ -53,12 +53,24 @@ public class SampleLogic : MonoBehaviour
     public UITouchpadIndicator touchpadIndicator;
     public UIButtonImage touchpadButtonImage;
     
-    // Haptics
+    [Header("Haptics")]
     public TextAsset ahap0;
     public TextAsset ahap1;
     public TextAsset ahap2;
     public TextAsset ahap3;
-
+    
+    [Space]
+    public UIText hasHapticsText;
+    public GameObject localityTextGroup;
+    public UIText localityText_Default;
+    public UIText localityText_All;
+    public UIText localityText_Handles;
+    public UIText localityText_LeftHandle;
+    public UIText localityText_RightHandle;
+    public UIText localityText_Triggers;
+    public UIText localityText_LeftTrigger;
+    public UIText localityText_RightTrigger;
+    
     // Current controller instance
     GCController _controller;
     GCControllerType _controllerType;
@@ -159,8 +171,19 @@ public class SampleLogic : MonoBehaviour
                 break;
         }
 
+        hasHapticsText.SetText($"Has Haptics: {_controller.Handle.HasHaptics}");
         if (_controller.Handle.HasHaptics)
         {
+            localityTextGroup.SetActive(true);
+            localityText_Default.SetText($"Default: {_controller.Handle.SupportsHapticsLocality(GCHapticsLocality.Default)}");
+            localityText_All.SetText($"All: {_controller.Handle.SupportsHapticsLocality(GCHapticsLocality.All)}");
+            localityText_Handles.SetText($"Handles: {_controller.Handle.SupportsHapticsLocality(GCHapticsLocality.Handles)}");
+            localityText_LeftHandle.SetText($"Left Handle: {_controller.Handle.SupportsHapticsLocality(GCHapticsLocality.LeftHandle)}");
+            localityText_RightHandle.SetText($"Right Handle: {_controller.Handle.SupportsHapticsLocality(GCHapticsLocality.RightHandle)}");
+            localityText_Triggers.SetText($"Triggers: {_controller.Handle.SupportsHapticsLocality(GCHapticsLocality.Triggers)}");
+            localityText_LeftTrigger.SetText($"Left Trigger: {_controller.Handle.SupportsHapticsLocality(GCHapticsLocality.LeftTrigger)}");
+            localityText_RightTrigger.SetText($"Right Trigger: {_controller.Handle.SupportsHapticsLocality(GCHapticsLocality.RightTrigger)}");
+            
             try
             {
                 _hapticEngine = _controller.CreateHapticsEngine();
@@ -175,6 +198,10 @@ public class SampleLogic : MonoBehaviour
             {
                 Debug.LogException(ex);
             }
+        }
+        else
+        {
+            localityTextGroup.SetActive(false);
         }
     }
 
