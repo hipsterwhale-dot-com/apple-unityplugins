@@ -27,6 +27,7 @@ namespace Apple.GameController.Controller
         public static void Shutdown()
         {
             SetConnectionHandlers(null, null);
+            _controllers.Clear();
         }
 
         [MonoPInvokeCallback(typeof(ControllerConnectionStateChangedCallback))]
