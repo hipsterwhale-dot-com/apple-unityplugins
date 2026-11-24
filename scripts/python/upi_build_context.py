@@ -42,6 +42,9 @@ class BuildContext:
         self.build_tests = False
         self.build_configs : dict[str, bool] = dict()
         self.codesign_hash = ""
+        self.unity_email = ""
+        self.unity_password = ""
+        self.unity_cloud_org_id = ""
         
         # Output formatting
         self.printer : Printer = None

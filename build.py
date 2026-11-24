@@ -38,6 +38,9 @@ argument_parser.add_argument("-f", "--force", dest="force_clean", action="store_
 argument_parser.add_argument("-t", "--test", dest="build_tests", action="store_true", help="Builds Unity tests for each plug-in.")
 argument_parser.add_argument("-to", "--test-output-path", dest="test_output_path", default=CTX.test_build_root, help=f"Output path for test build results. Default: {CTX.test_build_root}")
 argument_parser.add_argument("-nc", "--no-color", dest="no_color", action="store_true", help="Use no color in the terminal output. Default: terminal output is colorized.")
+argument_parser.add_argument("-ue", "--unity-email", dest="unity_email", default="", help="Email for your unity account to sign the final package.")
+argument_parser.add_argument("-up", "--unity-password", dest="unity_password", default="", help="Password for your unity account to sign the final package.")
+argument_parser.add_argument("-uo", "--unity-cloud-org-id", dest="unity_cloud_org_id", default="", help="Cloud Organization ID to sign the final package.")
 
 build_args = argument_parser.parse_args()
 
@@ -125,6 +128,9 @@ def Main():
     
     if len(build_args.unity_installation_root) > 0:
         print(f"  Unity Installation Root({Printer.Bold('-u')}): {CTX.printer.Context(build_args.unity_installation_root)}")
+        print(f"     Unity Account Email({Printer.Bold('-ue')}): {CTX.printer.Context(build_args.unity_email if len(build_args.unity_email) > 0 else 'None supplied.')}")
+        print(f"  Unity Account Password({Printer.Bold('-up')}): {CTX.printer.Context(build_args.unity_password if len(build_args.unity_password) > 0 else 'None supplied.')}")
+        print(f"     Unity Cloud Org. ID({Printer.Bold('-uo')}): {CTX.printer.Context(build_args.unity_cloud_org_id if len(build_args.unity_cloud_org_id) > 0 else 'None supplied.')}")
 
     if build_args.build_tests:
         print(f"        Test Output Path({Printer.Bold('-to')}): {CTX.printer.Context(build_args.test_output_path)}")
@@ -370,13 +376,16 @@ def Main():
             else:
                 CTX.codesign_hash = build_args.codesign_identity
 
+        CTX.unity_email = build_args.unity_email
+        CTX.unity_password = build_args.unity_password
+        CTX.unity_cloud_org_id = build_args.unity_cloud_org_id
+
     # Outside the build action: packing and test builds both need the plug-in table this populates, and
     # ProcessNativeUnityPlugin only invokes xcodebuild when the build action is set.
     CTX.printer.SectionHeading("Gather Unity Installation Info")
 
     unity_plugin_manager = plugin_manager.NativeUnityPluginManager(CTX)
-    if (CTX.build_tests):
-        unity_plugin_manager.ScanForUnityInstallations()
+    unity_plugin_manager.ScanForUnityInstallations()
 
     CTX.printer.SectionHeading("Process Plug-Ins")
 

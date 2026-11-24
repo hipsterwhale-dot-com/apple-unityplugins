@@ -478,8 +478,17 @@ class NativeUnityPluginManager:
                     staged_package_json_path.write_text(
                         json.dumps(staged_package_json_data, indent=source_indent) + "\n")
 
-                # using tar:
-                pack_command = ["tar", "--auto-compress", "--create", "--file", f"{CTX.build_output_path.joinpath(tgz_filename)}", "--directory", f"{staged_package_dir}", "-s", "/./package/", "." ]
+                unity_exe = None
+
+                unity_installation = self.GetUnityInstallation(native_plugin.unity_project.version)
+                if unity_installation is not None:
+                    unity_exe = unity_installation.executable_path
+
+                if unity_exe is not None and len(CTX.unity_email) > 0 and len(CTX.unity_password) > 0 and len(CTX.unity_cloud_org_id) > 0 :
+                    pack_command = [f"{unity_exe}", "-batchmode", "-logFile -", "-username", f"{CTX.unity_email}", "-password", f"{CTX.unity_password}", "-upmPack", f"{staged_package_dir}", f"{CTX.build_output_path}", "-cloudOrganization", f"{CTX.unity_cloud_org_id}" ]
+                else: # using tar:
+                    pack_command = ["tar", "--auto-compress", "--create", "--file", f"{CTX.build_output_path.joinpath(tgz_filename)}", "--directory", f"{staged_package_dir}", "-s", "/./package/", "." ]
+
 
                 CTX.printer.MessageWithContext("Project package.json path: ", f"{target_package_json_path}", CTX.printer.Indent(1))
                 CTX.printer.MessageWithContext("Pack command: ", f"{(' '.join(pack_command))}", CTX.printer.Indent(1))
