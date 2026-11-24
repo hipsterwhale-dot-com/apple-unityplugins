@@ -9,6 +9,7 @@ namespace Apple.GameController.Controller
         private const string _dualShockControllerType  = "DualShock 4";
         private const string _dualSenseControllerType  = "DualSense";
         private const string _siriRemoteControllerType = "Siri Remote";
+        private const string _switchProControllerType  = "Switch Pro Controller";
 
         public string UniqueId;
         public string ProductCategory;
@@ -27,19 +28,15 @@ namespace Apple.GameController.Controller
 
         public GCControllerType GetControllerType()
         {
-            if (ProductCategory == _xboxControllerType)
-                return GCControllerType.XboxOne;
-
-            if (ProductCategory == _dualShockControllerType)
-                return GCControllerType.DualShock;
-
-            if (ProductCategory == _dualSenseControllerType)
-                return GCControllerType.DualSense;
-
-            if (ProductCategory == _siriRemoteControllerType)
-                return GCControllerType.SiriRemote;
-
-            return GCControllerType.Unknown;
+            return ProductCategory switch
+            {
+                _xboxControllerType => GCControllerType.XboxOne,
+                _dualShockControllerType => GCControllerType.DualShock,
+                _dualSenseControllerType => GCControllerType.DualSense,
+                _siriRemoteControllerType => GCControllerType.SiriRemote,
+                _switchProControllerType => GCControllerType.SwitchPro,
+                _ => GCControllerType.Unknown
+            };
         }
 
         public bool SupportsHapticsLocality(GCHapticsLocality locality)

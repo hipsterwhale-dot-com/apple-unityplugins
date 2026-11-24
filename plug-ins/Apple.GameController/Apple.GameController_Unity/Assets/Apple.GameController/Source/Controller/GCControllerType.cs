@@ -6,6 +6,7 @@
         XboxOne    = 1,
         DualShock  = 2,
         DualSense  = 3,
-        SiriRemote = 4
+        SiriRemote = 4,
+        SwitchPro  = 5,
     }
 }
