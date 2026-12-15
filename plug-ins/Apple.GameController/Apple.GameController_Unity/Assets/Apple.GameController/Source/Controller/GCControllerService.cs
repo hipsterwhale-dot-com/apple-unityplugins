@@ -24,11 +24,17 @@ namespace Apple.GameController.Controller
             SetConnectionHandlers(OnControllerConnected, OnControllerDisconnected);
         }
 
-        public static void Shutdown()
+#if UNITY_EDITOR
+        [UnityEditor.InitializeOnLoadMethod]
+        private static void StopObservingBeforeAssemblyReload()
         {
-            SetConnectionHandlers(null, null);
-            _controllers.Clear();
+            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload += () =>
+            {
+                SetConnectionHandlers(null, null);
+                _controllers.Clear();
+            };
         }
+#endif
 
         [MonoPInvokeCallback(typeof(ControllerConnectionStateChangedCallback))]
         private static void OnControllerConnected(GCControllerHandle handle)

@@ -126,7 +126,6 @@ public class SampleLogic : MonoBehaviour
     {
         GCControllerService.ControllerConnected -= _onControllerConnected;
         GCControllerService.ControllerDisconnected -= _onControllerDisconnected;
-        GCControllerService.Shutdown();
         _controller = null;
     }
 

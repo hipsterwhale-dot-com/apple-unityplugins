@@ -24,8 +24,6 @@ namespace Apple.CoreHaptics.Tests
 		{
 			_eng?.DestroyAllPlayers();
 			_eng?.Destroy();
-			
-			GCControllerService.Shutdown();
 		}
 
 		[TearDown]
