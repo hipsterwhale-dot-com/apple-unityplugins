@@ -10,7 +10,7 @@ using UnityEditor.iOS.Xcode;
 
 namespace Apple.CoreHaptics.Editor
 {
-	public class CHBuildStep : AppleBuildStep
+	public class AppleCoreHapticsBuildStep : AppleBuildStep
 	{
 		public override string DisplayName => "Apple.CoreHaptics";
 		public override BuildTarget[] SupportedTargets => new BuildTarget[] {BuildTarget.iOS, BuildTarget.tvOS, BuildTarget.StandaloneOSX, BuildTarget.VisionOS};
