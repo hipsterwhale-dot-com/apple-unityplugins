@@ -47,6 +47,9 @@ namespace Apple.GameController.Editor
             // Notify that we support controllers
             infoPlist.root.SetBoolean("GCSupportsControllerUserInteraction", GCSupportsControllerUserInteraction);
 
+            if (!GCSupportsControllerUserInteraction)
+                return;
+
             const string Key = "GCSupportedGameControllers";
             const string ProfileName = "ProfileName";
 
