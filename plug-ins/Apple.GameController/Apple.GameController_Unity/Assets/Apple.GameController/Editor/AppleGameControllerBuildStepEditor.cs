@@ -9,47 +9,35 @@ namespace Apple.GameController.Editor
         private SerializedObject _serializedSettings;
         private ReorderableList _list;
 
+        private SerializedProperty m_IsEnabledProp;
+        private SerializedProperty m_ConfigurePlistProp;
+        private SerializedProperty m_SupportsInteractionProp;
+        private SerializedProperty m_SupportedControllersProp;
+
+        private void OnEnable()
+        {
+            m_IsEnabledProp = serializedObject.FindProperty(nameof(AppleGameControllerBuildStep.IsEnabled));
+            m_ConfigurePlistProp = serializedObject.FindProperty(nameof(AppleGameControllerBuildStep.ConfigurePlist));
+            m_SupportsInteractionProp = serializedObject.FindProperty(nameof(AppleGameControllerBuildStep.GCSupportsControllerUserInteraction));
+            m_SupportedControllersProp = serializedObject.FindProperty(nameof(AppleGameControllerBuildStep.SupportedGameControllers));
+        }
+
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
-
-            var settings = (target as AppleGameControllerBuildStep)!;
+            EditorGUILayout.PropertyField(m_IsEnabledProp);
             
-            settings.IsEnabled = DrawToggle(ObjectNames.NicifyVariableName(nameof(settings.IsEnabled)), settings.IsEnabled);
             EditorGUILayout.Space();
-            settings.ConfigurePlist = DrawToggle(ObjectNames.NicifyVariableName(nameof(settings.ConfigurePlist)), settings.ConfigurePlist);
+            EditorGUILayout.PropertyField(m_ConfigurePlistProp);
 
-            EditorGUI.indentLevel++;
-            var disableOptions = !settings.ConfigurePlist;
+            var disableOptions = !m_ConfigurePlistProp.boolValue;
             using (new EditorGUI.DisabledGroupScope(disableOptions))
             {
-                settings.GCSupportsControllerUserInteraction = DrawToggle(ObjectNames.NicifyVariableName(nameof(settings.GCSupportsControllerUserInteraction)), settings.GCSupportsControllerUserInteraction);
-
-                var gameControllersLabel = ObjectNames.NicifyVariableName(nameof(settings.SupportedGameControllers));
-                var result = (AppleGameControllerBuildStep.GameControllers) EditorGUILayout.EnumFlagsField(gameControllersLabel, settings.SupportedGameControllers);
-                if (result != settings.SupportedGameControllers)
-                {
-                    Undo.RecordObject(target, $"Modified {gameControllersLabel}");
-                    EditorUtility.SetDirty(target);
-                    serializedObject.ApplyModifiedProperties();
-                }
-                settings.SupportedGameControllers = result;
+                EditorGUILayout.PropertyField(m_SupportsInteractionProp);
+                EditorGUILayout.PropertyField(m_SupportedControllersProp);
             }
-            EditorGUI.indentLevel--;
 
-            return;
-            
-            bool DrawToggle(string label, bool value)
-            {
-                var result = EditorGUILayout.Toggle(label, value);
-                if (result != value)
-                {
-                    Undo.RecordObject(target, $"Modified {label}");
-                    EditorUtility.SetDirty(target);
-                    serializedObject.ApplyModifiedProperties();
-                }
-                return result;
-            }
+            serializedObject.ApplyModifiedProperties();
         }
     }
 }
